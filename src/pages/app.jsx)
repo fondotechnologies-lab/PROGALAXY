@@ -1,0 +1,50 @@
+import React from "react";
+import { Routes, Route } from "react-router-dom";
+
+// Pages
+import Home from "./pages/Home";
+import KidsZone from "./pages/KidsZone";
+import Games from "./pages/Games";
+import Videos from "./pages/Videos";
+import Creative from "./pages/Creative";
+import AdultsStore from "./pages/AdultsStore";
+import ParentZone from "./pages/ParentZone";
+
+function App() {
+  return (
+    <Routes>
+      {/* Homepage */}
+      <Route path="/" element={<Home />} />
+
+      {/* Kids Zone */}
+      <Route path="/kids" element={<KidsZone />} />
+      <Route path="/games" element={<Games />} />
+      <Route path="/videos" element={<Videos />} />
+      <Route path="/creative" element={<Creative />} />
+
+      {/* Adults Store */}
+      <Route path="/adults" element={<AdultsStore />} />
+
+      {/* Parent Zone */}
+      <Route path="/parents" element={<ParentZone />} />
+
+      {/* Unknown pages */}
+      <Route
+        path="*"
+        element={
+          <div style={{
+            textAlign: "center",
+            padding: "100px 20px",
+            fontFamily: "Arial"
+          }}>
+            <h1>404 - Page Not Found</h1>
+            <p>This PROGALAXY page does not exist yet.</p>
+            <a href="/">Return Home</a>
+          </div>
+        }
+      />
+    </Routes>
+  );
+}
+
+export default App;
