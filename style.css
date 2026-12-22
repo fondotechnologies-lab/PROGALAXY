@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap');
+:root{--purple:#7928CA;--blue:#28B8F5;--yellow:#FFD43B;--pink:#FF69B4;--orange:#FF8736;--navy:#10152F;--card:#1b2150cc;--line:#ffffff1f}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--navy)}
+body{font-family:Nunito,sans-serif;color:#fff;overflow-x:hidden;line-height:1.6;background:radial-gradient(ellipse at 10% 10%,#7928CA55,transparent 45%),radial-gradient(ellipse at 90% 40%,#28B8F533,transparent 40%),var(--navy)}
+a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer;color:inherit}
+h1{font-size:clamp(2.3rem,10vw,4.5rem);line-height:1.1;font-weight:900;margin-bottom:16px}
+h1 span{background:linear-gradient(90deg,var(--yellow),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(1.7rem,6vw,2.6rem);line-height:1.2;margin-bottom:14px}h3{font-size:1.25rem;margin-bottom:6px}p{color:#cfd1ee}
+.top-nav{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:12px 18px;background:#10152Fee;border-bottom:1px solid var(--line)}
+.brand{display:flex;gap:8px;font-weight:900;font-size:1.25rem;letter-spacing:1px}.brand-icon{color:var(--yellow)}
+.nav-links{order:3;width:100%;display:flex;gap:8px;overflow-x:auto;white-space:nowrap;font-size:.9rem}
+.nav-links a{padding:5px 13px;border-radius:40px;background:#ffffff12}
+.nav-login{padding:8px 18px;border-radius:40px;background:var(--purple);font-weight:700}
+.primary-button,.secondary-button{display:inline-block;margin:6px 4px;padding:13px 24px;border-radius:50px;font-weight:900;border:0;background:linear-gradient(135deg,var(--purple),var(--blue));box-shadow:0 8px 24px #7928CA66}
+.secondary-button{background:transparent;border:2px solid var(--pink);box-shadow:none}
+.galaxy-hero,.welcome-section,.experience-grid,.discover-section,.parent-message,.page-container,.coming-soon,.comic-feature,.age-selector,.auth-card{width:min(1080px,92%);margin:0 auto}
+.page-container>*{width:100%}
+.galaxy-hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:24px;align-items:center;padding:38px 0;text-align:center}
+.hero-label,.section-label,.card-tag,.coming-label{display:inline-block;font-size:.75rem;font-weight:900;letter-spacing:1.5px;color:var(--yellow);margin-bottom:10px}
+.hero-buttons{margin:18px 0}.hero-note{font-size:.9rem;color:var(--blue)}
+.hero-universe{position:relative;height:320px;width:320px;max-width:100%;margin:auto;overflow:hidden}
+.hero-sun,.planet,.orbit-ring,.floating-star{position:absolute}
+.hero-sun{width:90px;height:90px;left:calc(50% - 45px);top:115px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3b0,var(--yellow) 45%,var(--orange));box-shadow:0 0 60px var(--orange)}
+.orbit-ring{border:1px solid #ffffff33;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%)}
+.ring-one{width:180px;height:180px}.ring-two{width:280px;height:280px}
+.planet{left:calc(50% - var(--s)/2);top:calc(160px - var(--s)/2);width:var(--s);height:var(--s);border-radius:50%;background:var(--c);box-shadow:inset -8px -6px 12px #0008;animation:orbit var(--t) linear infinite}
+.planet-one{--s:30px;--c:var(--blue);--r:90px;--t:9s}.planet-two{--s:22px;--c:var(--pink);--r:90px;--t:14s;animation-delay:-7s}
+.planet-three{--s:46px;--c:var(--purple);--r:135px;--t:22s}.planet-four{--s:28px;--c:#8fe3e0;--r:135px;--t:30s;animation-delay:-15s}
+@keyframes orbit{from{transform:rotate(0) translateX(var(--r))}to{transform:rotate(360deg) translateX(var(--r))}}
+.floating-star{color:var(--yellow);font-size:28px;animation:float 3s ease-in-out infinite alternate}
+.star-one{left:8%;top:8%}.star-two{right:8%;top:18%}.star-three{left:18%;bottom:6%}
+@keyframes float{to{transform:translateY(-14px) scale(1.3)}}
+.welcome-section,.discover-section,.comic-feature,.age-selector,.coming-soon{text-align:center;padding:34px 0}
+.experience-grid,.discover-grid,.genre-grid,.planet-grid,.age-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.experience-grid{padding:12px 0}
+.genre-grid,.planet-grid,.age-grid{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin:16px 0}
+.experience-card,.discover-item,.genre-card,.account-card,.auth-card,.story-screen,.game-container,.planet-fact,.parent-message{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px}
+.experience-card{display:block;text-align:left;color:#fff;transition:transform .25s;border-top:6px solid var(--blue)}
+.experience-card:nth-child(2n){border-top-color:var(--pink)}.experience-card:nth-child(3n){border-top-color:var(--yellow)}
+.experience-card:hover{transform:translateY(-5px)}
+.card-illustration,.discover-icon,.coming-icon,.auth-symbol{font-size:2.6rem;color:var(--yellow)}
+.card-link{display:inline-block;margin-top:12px;font-weight:900;color:var(--blue)}
+.parent-message{margin:30px auto;text-align:center;background:linear-gradient(135deg,#7928CA66,#28B8F533)}
+.age-button,.planet-button{padding:16px 10px;border-radius:18px;border:2px solid var(--line);background:var(--card)}
+.age-button.selected,.planet-button:hover{border-color:var(--yellow);background:var(--purple)}
+.planet-symbol{display:block;font-size:2rem;color:var(--blue)}
+.planet-fact,.story-screen{margin:20px 0;text-align:center}.small-note{font-size:.85rem}
+.game-score{display:flex;justify-content:space-between;font-size:1.2rem;margin-bottom:12px}
+.game-field{position:relative;height:340px;border-radius:18px;background:#080b20;overflow:hidden}
+.game-instructions{padding:70px 16px;text-align:center}
+.game-star{position:absolute;width:54px;height:54px;background:none;border:0;font-size:2.6rem;color:var(--yellow);text-shadow:0 0 16px var(--yellow)}
+.auth-card{max-width:440px;margin:30px auto;text-align:center}.auth-card h1{font-size:2rem}
+#auth-form{text-align:left;margin-top:18px}label{display:block;font-weight:700;margin-top:10px}
+input{width:100%;padding:14px;border-radius:14px;border:2px solid var(--line);background:#0b0f28;color:#fff}input:focus{outline:0;border-color:var(--blue)}
+.auth-submit{width:100%;margin:18px 0 8px}.auth-links{display:grid;gap:8px;color:var(--blue)}
+.account-card{overflow-wrap:anywhere;margin-bottom:30px}
+.pg-notice{position:fixed;left:16px;right:16px;bottom:20px;z-index:50;padding:14px;border-radius:14px;background:var(--purple);text-align:center;font-weight:700}
+.pg-notice.error{background:#b3261e}
+.site-footer{margin-top:40px;padding:34px 18px;text-align:center;background:#080b20}
+.footer-brand{font-weight:900;letter-spacing:3px}.footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin:16px 0}.copyright{font-size:.8rem}
+.loading-screen{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px}
+.loading-planet{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--purple),var(--pink));animation:float 1s infinite alternate}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.brand-icon svg{width:24px;height:24px;vertical-align:middle}.floating-star svg{width:26px;height:26px}
+.game-star svg{width:46px;height:46px}.card-illustration{line-height:1}
+.planet-symbol{width:34px;height:34px;margin:0 auto 8px;border-radius:50%;background:var(--blue)}
+.welcome-video{width:100%;max-width:460px;border-radius:22px;border:3px solid var(--blue);aspect-ratio:4/5;background:#080b20}
