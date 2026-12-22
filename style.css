@@ -1,0 +1,740 @@
+/* =========================================
+   PROGALAXY — CINEMATIC GALAXY EXPERIENCE
+========================================= */
+
+:root {
+    --pg-navy: #05091e;
+    --pg-purple: #7928ca;
+    --pg-blue: #28b8f5;
+    --pg-pink: #ff69b4;
+    --pg-gold: #ffd43b;
+}
+
+/* Keep the website above the starfield canvas */
+
+#app {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+}
+
+.home-page {
+    overflow: hidden;
+    background: var(--pg-navy);
+    color: white;
+}
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.top-nav {
+    position: relative;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 18px 4%;
+    background: rgba(5, 9, 30, .82);
+    border-bottom: 1px solid rgba(100, 150, 255, .15);
+    backdrop-filter: blur(18px);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    text-decoration: none;
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.brand-icon {
+    color: var(--pg-purple);
+    font-size: 32px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-links a,
+.nav-login {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--pg-blue);
+}
+
+.nav-login {
+    padding: 12px 22px;
+    border: 1px solid var(--pg-blue);
+    border-radius: 30px;
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.galaxy-hero {
+    position: relative;
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    padding: 65px 5%;
+    isolation: isolate;
+    background:
+        radial-gradient(ellipse at 75% 40%,
+        rgba(28, 73, 173, .25), transparent 55%),
+        linear-gradient(110deg, #05091e 25%, #091638 100%);
+}
+
+.galaxy-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        radial-gradient(circle at 65% 20%,
+        rgba(121, 40, 202, .28), transparent 25%),
+        radial-gradient(circle at 90% 80%,
+        rgba(40, 184, 245, .2), transparent 30%);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 5;
+    max-width: 570px;
+}
+
+.hero-label,
+.section-label {
+    display: inline-block;
+    color: var(--pg-blue);
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.hero-content h1 {
+    font-size: clamp(38px, 5vw, 68px);
+    line-height: 1.08;
+    font-weight: 900;
+    letter-spacing: -2px;
+    margin: 0 0 22px;
+}
+
+.hero-content h1 span {
+    background: linear-gradient(
+        90deg,
+        #b34cff,
+        #28b8f5,
+        #ff69b4
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero-content > p {
+    color: #c2cbe0;
+    line-height: 1.8;
+    max-width: 470px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 28px;
+}
+
+.primary-button,
+.secondary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 25px;
+    border-radius: 35px;
+    text-decoration: none;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.primary-button {
+    color: white;
+    background: linear-gradient(100deg, #7928ca, #245bff);
+    box-shadow: 0 0 25px rgba(121, 40, 202, .4);
+    border: none;
+}
+
+.secondary-button {
+    color: white;
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.5);
+}
+
+.primary-button:hover,
+.secondary-button:hover {
+    transform: translateY(-4px);
+}
+
+.hero-note {
+    margin-top: 25px;
+    color: #8e9bbd;
+    font-size: 12px;
+}
+
+/* =========================================
+   ANIMATED PLANETARY SYSTEM
+========================================= */
+
+.hero-universe {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 58%;
+    height: 100%;
+    overflow: hidden;
+    perspective: 1000px;
+    pointer-events: none;
+}
+
+/* Central glowing star */
+
+.hero-sun {
+    position: absolute;
+    width: 95px;
+    height: 95px;
+    top: 42%;
+    left: 48%;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        #ffffff 0%,
+        #ffe6a0 18%,
+        #ff9d38 42%,
+        rgba(255, 110, 40, .1) 72%,
+        transparent 100%
+    );
+    box-shadow:
+        0 0 35px #ffb347,
+        0 0 90px rgba(255, 130, 40, .6);
+    animation: sunPulse 5s ease-in-out infinite;
+}
+
+@keyframes sunPulse {
+    0%, 100% {
+        transform: scale(1);
+        filter: brightness(1);
+    }
+    50% {
+        transform: scale(1.12);
+        filter: brightness(1.3);
+    }
+}
+
+/* Planet base */
+
+.planet {
+    position: absolute;
+    border-radius: 50%;
+    transform-style: preserve-3d;
+    box-shadow:
+        inset -20px -12px 30px rgba(0,0,0,.65),
+        inset 8px 5px 20px rgba(255,255,255,.2),
+        0 0 35px rgba(50,130,255,.25);
+}
+
+/* Earth-like blue planet */
+
+.planet-one {
+    width: 125px;
+    height: 125px;
+    top: 12%;
+    left: 52%;
+    background:
+        radial-gradient(ellipse at 35% 35%,
+        #8be8ff 0%, #268bd5 30%, #124078 65%, #071a35 100%);
+    animation: floatPlanet 8s ease-in-out infinite,
+               rotatePlanet 35s linear infinite;
+}
+
+.planet-one::after {
+    content: "";
+    position: absolute;
+    inset: 12%;
+    border-radius: 50%;
+    background:
+        radial-gradient(ellipse at 35% 45%,
+        transparent 25%,
+        rgba(91, 190, 117, .7) 27%,
+        transparent 42%),
+        radial-gradient(ellipse at 65% 60%,
+        transparent 30%,
+        rgba(63, 160, 108, .65) 32%,
+        transparent 48%);
+    opacity: .8;
+}
+
+/* Saturn */
+
+.planet-two {
+    width: 105px;
+    height: 105px;
+    top: 52%;
+    left: 70%;
+    background: radial-gradient(
+        circle at 35% 35%,
+        #fff0bb,
+        #d5a75d 45%,
+        #78502f 100%
+    );
+    animation: floatPlanet 10s ease-in-out infinite;
+}
+
+.planet-two::before {
+    content: "";
+    position: absolute;
+    width: 175%;
+    height: 45%;
+    top: 28%;
+    left: -37%;
+    border: 12px solid rgba(227, 184, 115, .85);
+    border-left-color: rgba(255, 226, 165, .4);
+    border-right-color: rgba(255, 226, 165, .3);
+    border-radius: 50%;
+    transform: rotate(-18deg);
+    box-shadow: 0 0 12px rgba(255, 204, 130, .3);
+    animation: ringRotate 14s linear infinite;
+}
+
+/* Purple planet */
+
+.planet-three {
+    width: 65px;
+    height: 65px;
+    top: 70%;
+    left: 35%;
+    background: radial-gradient(
+        circle at 35% 30%,
+        #f1a4ff,
+        #9638c9 45%,
+        #38145c 100%
+    );
+    animation: floatPlanet 7s ease-in-out infinite reverse;
+}
+
+/* Small distant planet */
+
+.planet-four {
+    width: 35px;
+    height: 35px;
+    top: 28%;
+    left: 85%;
+    background: radial-gradient(
+        circle at 35% 35%,
+        #c6efff,
+        #4a83c7 60%,
+        #142d5a
+    );
+    animation: floatPlanet 9s ease-in-out infinite;
+}
+
+/* Planet movement */
+
+@keyframes floatPlanet {
+    0%, 100% {
+        translate: 0 0;
+    }
+    50% {
+        translate: 0 -22px;
+    }
+}
+
+@keyframes rotatePlanet {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes ringRotate {
+    from {
+        rotate: 0deg;
+    }
+    to {
+        rotate: 360deg;
+    }
+}
+
+/* Orbital paths */
+
+.orbit-ring {
+    position: absolute;
+    border: 1px solid rgba(87, 155, 255, .3);
+    border-radius: 50%;
+    left: 30%;
+    top: 18%;
+    width: 65%;
+    height: 65%;
+    transform: rotate(-20deg);
+}
+
+.ring-two {
+    width: 85%;
+    height: 85%;
+    left: 20%;
+    top: 8%;
+    border-color: rgba(172, 87, 255, .2);
+    transform: rotate(30deg);
+}
+
+/* Floating light particles */
+
+.floating-star {
+    position: absolute;
+    color: #8ee7ff;
+    font-size: 25px;
+    animation: starFloat 4s ease-in-out infinite;
+}
+
+.star-one {
+    top: 15%;
+    left: 20%;
+}
+
+.star-two {
+    top: 65%;
+    left: 20%;
+    animation-delay: 1s;
+}
+
+.star-three {
+    top: 35%;
+    left: 90%;
+    animation-delay: 2s;
+}
+
+@keyframes starFloat {
+    0%, 100% {
+        opacity: .4;
+        transform: translateY(0) scale(.8);
+    }
+    50% {
+        opacity: 1;
+        transform: translateY(-15px) scale(1.2);
+    }
+}
+
+/* =========================================
+   CONTENT SECTIONS
+========================================= */
+
+.welcome-section,
+.discover-section {
+    padding: 65px 5%;
+    text-align: center;
+}
+
+.welcome-section h2,
+.discover-section h2 {
+    font-size: clamp(27px, 4vw, 42px);
+    margin: 10px 0 18px;
+}
+
+.welcome-section > p {
+    max-width: 700px;
+    margin: auto;
+    color: #aebbd5;
+    line-height: 1.8;
+}
+
+/* Experience cards */
+
+.experience-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    padding: 25px 4%;
+}
+
+.experience-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    min-height: 245px;
+    padding: 24px;
+    border-radius: 20px;
+    color: white;
+    text-decoration: none;
+    background: linear-gradient(
+        145deg,
+        rgba(24, 45, 91, .9),
+        rgba(10, 15, 40, .95)
+    );
+    border: 1px solid rgba(100, 150, 255, .35);
+    transition: .35s;
+}
+
+.experience-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--pg-blue);
+    box-shadow: 0 15px 40px rgba(40, 120, 255, .15);
+}
+
+.card-illustration {
+    font-size: 35px;
+    margin-bottom: 15px;
+    color: var(--pg-blue);
+}
+
+.card-tag {
+    font-size: 10px;
+    color: var(--pg-blue);
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.experience-card h3 {
+    margin: 12px 0;
+    font-size: 21px;
+}
+
+.experience-card p {
+    color: #abb8d2;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.card-link {
+    margin-top: auto;
+    padding-top: 15px;
+    color: #75d8ff;
+    font-weight: 800;
+    font-size: 13px;
+}
+
+/* =========================================
+   DISCOVERY SECTION
+========================================= */
+
+.discover-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-top: 35px;
+}
+
+.discover-item {
+    padding: 25px 15px;
+    border: 1px solid rgba(100, 150, 255, .2);
+    border-radius: 18px;
+    background: rgba(15, 30, 68, .6);
+}
+
+.discover-icon {
+    font-size: 34px;
+    color: var(--pg-blue);
+}
+
+.discover-item h3 {
+    margin: 15px 0 8px;
+}
+
+.discover-item p {
+    color: #aebbd5;
+    font-size: 13px;
+}
+
+/* =========================================
+   PARENT SECTION
+========================================= */
+
+.parent-message {
+    margin: 35px 4%;
+    padding: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    border: 1px solid rgba(130, 80, 255, .5);
+    border-radius: 24px;
+    background:
+        radial-gradient(circle at 90% 30%,
+        rgba(121, 40, 202, .25),
+        transparent 40%),
+        #101b42;
+}
+
+.parent-message h2 {
+    font-size: clamp(25px, 4vw, 38px);
+}
+
+.parent-message p {
+    color: #bdc9e0;
+    max-width: 550px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.site-footer {
+    padding: 40px 5%;
+    text-align: center;
+    border-top: 1px solid rgba(100, 150, 255, .2);
+    background: #040719;
+}
+
+.footer-brand {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 22px;
+    margin: 25px 0;
+}
+
+.footer-links a {
+    color: #abb8d2;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.copyright {
+    color: #71809e;
+    font-size: 12px;
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 850px) {
+
+    .nav-links {
+        display: none;
+    }
+
+    .galaxy-hero {
+        min-height: 700px;
+        align-items: flex-start;
+        padding-top: 45px;
+    }
+
+    .hero-universe {
+        top: 310px;
+        width: 100%;
+        height: 380px;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+
+    .hero-content h1 {
+        font-size: 42px;
+    }
+
+    .experience-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .discover-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+
+    .top-nav {
+        padding: 15px 4%;
+    }
+
+    .brand {
+        font-size: 19px;
+    }
+
+    .galaxy-hero {
+        min-height: 680px;
+    }
+
+    .hero-content h1 {
+        font-size: 36px;
+    }
+
+    .hero-content > p {
+        font-size: 14px;
+    }
+
+    .hero-universe {
+        top: 350px;
+        height: 320px;
+    }
+
+    .planet-one {
+        width: 90px;
+        height: 90px;
+    }
+
+    .planet-two {
+        width: 75px;
+        height: 75px;
+    }
+
+    .experience-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .discover-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .parent-message {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 25px;
+    }
+
+    .hero-buttons {
+        gap: 10px;
+    }
+
+    .primary-button,
+    .secondary-button {
+        padding: 13px 18px;
+        font-size: 13px;
+    }
+}
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+    .planet,
+    .hero-sun,
+    .floating-star {
+        animation: none !important;
+    }
+}
