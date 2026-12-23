@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PROGALAXY | A Universe of Fun, Learning &amp; Creativity</title>
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+<div id="app">
+  <div class="loading-screen"><div class="loading-planet"></div><h2>PROGALAXY</h2><p id="status">Preparing your universe...</p></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js?v=3" onerror="document.getElementById('status').textContent='app.js is missing. Upload it beside index.html.'"></script>
+<script>
+var s = document.getElementById('status');
+if (s && s.textContent.indexOf('missing') < 0) s.textContent = 'PROGALAXY could not start. Check that app.js is complete, then refresh.';
+</script>
+</body>
+</html>
